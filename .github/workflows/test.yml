@@ -1,0 +1,49 @@
+name: test
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Create a sample app with a HIGH finding
+        run: |
+          mkdir -p sample/app
+          cat > sample/package.json <<'EOF'
+          { "name": "sample", "dependencies": { "@shopify/shopify-app-remix": "^6.0.5" } }
+          EOF
+          cat > sample/app/shopify.server.ts <<'EOF'
+          import { shopifyApp } from "@shopify/shopify-app-remix/server";
+          const shopify = shopifyApp({ apiKey: "x", scopes: ["read_products"] });
+          export default shopify;
+          EOF
+      - name: Scan (report only)
+        id: report
+        uses: ./
+        with:
+          path: sample
+          fail-on-high: 'false'
+      - name: Expect exit code 1
+        env:
+          CODE: ${{ steps.report.outputs.exit-code }}
+        run: |
+          echo "exit-code=$CODE"
+          test "$CODE" = "1"
+      - name: Scan (default, must fail)
+        id: strict
+        continue-on-error: true
+        uses: ./
+        with:
+          path: sample
+      - name: Expect the default step to fail
+        env:
+          OUTCOME: ${{ steps.strict.outcome }}
+        run: test "$OUTCOME" = "failure"
