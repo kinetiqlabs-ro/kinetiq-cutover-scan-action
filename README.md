@@ -7,7 +7,7 @@ Runs [kinetiq-cutover-scan](https://github.com/kinetiqlabs-ro/kinetiq-cutover-sc
 - **2027-04-01:** Admin API requests made with a non-expiring token return `403`
 - since **2026-12-08:** storefront apps without `allowed_sources` in `[network_access]` can't deploy
 
-It checks the `expiringOfflineAccessTokens` flag, template and session-storage versions, refresh-token columns, hand-written OAuth, ScriptTag writes and scopes, and `[network_access]` declarations. The full list of checks, the severity policy and the limits are in the [scanner's README](https://github.com/kinetiqlabs-ro/kinetiq-cutover-scan#readme).
+It checks the `expiringOfflineAccessTokens` flag, template and session-storage versions, refresh-token columns, hand-written OAuth, ScriptTag writes and scopes, and `[network_access]` declarations. It also reports Shopify libraries without the December 2026 ID token security patch. The full list of checks, the severity policy and the limits are in the [scanner's README](https://github.com/kinetiqlabs-ro/kinetiq-cutover-scan#readme).
 
 ## Usage
 
@@ -35,7 +35,7 @@ The step fails when the scan reports a HIGH finding (structural problems only: a
 | `path` | `.` | Folder to scan, relative to the workspace. In a monorepo, scan one app folder at a time. |
 | `include-tests` | `false` | Also scan test folders and `*.test.*` files. |
 | `fail-on-high` | `true` | Set to `false` to report HIGH findings without failing the step. |
-| `scanner-version` | `0.11.0` | Exact version of the `kinetiq-cutover-scan` npm package to run. |
+| `scanner-version` | `0.12.0` | Exact version of the `kinetiq-cutover-scan` npm package to run. |
 
 ## Outputs
 

@@ -21,7 +21,7 @@ inputs:
   scanner-version:
     description: 'Version of the kinetiq-cutover-scan npm package to run.'
     required: false
-    default: '0.11.0'
+    default: '0.12.0'
 
 outputs:
   exit-code:
@@ -48,7 +48,7 @@ runs:
           exit 2
         fi
         if ! [[ "$SCANNER_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-          echo "::error::scanner-version must be an exact version such as 0.11.0 (got: ${SCANNER_VERSION})."
+          echo "::error::scanner-version must be an exact version such as 0.12.0 (got: ${SCANNER_VERSION})."
           echo "exit-code=64" >> "$GITHUB_OUTPUT"
           exit 64
         fi
